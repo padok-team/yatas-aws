@@ -2,7 +2,7 @@ module github.com/padok-team/yatas-aws
 
 go 1.25.0
 
-toolchain go1.26.11
+toolchain go1.26.12
 
 require (
 	github.com/aws/aws-sdk-go-v2 v1.44.0
@@ -28,7 +28,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/rds v1.119.5
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.103.3
 	github.com/aws/aws-sdk-go-v2/service/sqs v1.44.2
-	github.com/aws/smithy-go v1.28.13
+	github.com/aws/smithy-go v1.28.14
 	github.com/dlclark/regexp2/v2 v2.2.2
 	github.com/hashicorp/go-hclog v1.6.3
 	github.com/hashicorp/go-plugin v1.8.0

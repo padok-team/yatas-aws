@@ -3,6 +3,8 @@ package iam
 import (
 	"fmt"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
+
 	"github.com/aws/aws-sdk-go-v2/service/iam/types"
 	"github.com/padok-team/yatas/plugins/commons"
 )
@@ -15,7 +17,7 @@ func CheckPasswordPolicy(checkConfig commons.CheckConfig, passwordPolicy *types.
 	if passwordPolicy == nil {
 		errors = append(errors, "No password policy found")
 	} else {
-		if *passwordPolicy.MinimumPasswordLength < int32(12) {
+		if aws.ToInt32(passwordPolicy.MinimumPasswordLength) < int32(12) {
 			errors = append(errors, "Minimum password length must be at least 12 characters")
 		}
 
@@ -39,12 +41,12 @@ func CheckPasswordPolicy(checkConfig commons.CheckConfig, passwordPolicy *types.
 			errors = append(errors, "Passwords must be set to expire")
 		}
 
-		if *passwordPolicy.MaxPasswordAge < int32(90) {
-			errors = append(errors, fmt.Sprintf("Maximum password age must be at least 90 days (current: %d days)", *passwordPolicy.MaxPasswordAge))
+		if aws.ToInt32(passwordPolicy.MaxPasswordAge) < int32(90) {
+			errors = append(errors, fmt.Sprintf("Maximum password age must be at least 90 days (current: %d days)", aws.ToInt32(passwordPolicy.MaxPasswordAge)))
 		}
 
-		if *passwordPolicy.PasswordReusePrevention < int32(5) {
-			errors = append(errors, fmt.Sprintf("Password reuse prevention must prevent reuse of at least 5 previous passwords (current: %d)", *passwordPolicy.PasswordReusePrevention))
+		if aws.ToInt32(passwordPolicy.PasswordReusePrevention) < int32(5) {
+			errors = append(errors, fmt.Sprintf("Password reuse prevention must prevent reuse of at least 5 previous passwords (current: %d)", aws.ToInt32(passwordPolicy.PasswordReusePrevention)))
 		}
 
 		if passwordPolicy.AllowUsersToChangePassword {

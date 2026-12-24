@@ -227,8 +227,12 @@ func GetLogFilePortion(svc RDSGetObjectAPI, dbInstanceIdentifier string, logFile
 		params.Marker = &marker
 	}
 	resp, err := svc.DownloadDBLogFilePortion(context.TODO(), params)
-	if err != nil {
-		logger.Logger.Error(err.Error())
+	if err != nil || resp.LogFileData == nil {
+		if err != nil {
+			logger.Logger.Error(err.Error())
+		}
+		// Denied (e.g. read-only audit role) or empty: no portion instead of a nil dereference
+		return ""
 	}
 
 	return *resp.LogFileData
